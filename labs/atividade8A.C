@@ -1,12 +1,8 @@
-/*
- * Busca em Profundidade (DFS) a partir do no 8
- * Programa separado - usa o mesmo grafo do trabalho.
- */
 #include <stdio.h>
 #include <stdlib.h>
 
-#define N 9          /* vertices 0 a 8 */
-#define M 14         /* arestas */
+#define N 9          
+#define M 14         
 
 typedef struct { int u, v, w; } Aresta;
 
@@ -24,7 +20,7 @@ static int tempo = 0, qtd = 0;
 static void construirMatriz(void) {
     int i, j;
     for (i = 0; i < N; i++)
-        for (j = 0; j < N; j++) matriz[i][j] = 0;   /* 0 = sem aresta */
+        for (j = 0; j < N; j++) matriz[i][j] = 0;  
     for (i = 0; i < M; i++) {
         matriz[arestas[i].u][arestas[i].v] = arestas[i].w;
         matriz[arestas[i].v][arestas[i].u] = arestas[i].w;
@@ -37,8 +33,6 @@ static void imprimirCaminho(int v) {
     printf(" -> %d", v);
 }
 
-/* DFS recursiva: aprofunda o maximo possivel antes de voltar (backtracking).
-   Os vizinhos sao examinados em ordem crescente (lendo a matriz). */
 static void dfs(int u, int profundidade) {
     int i;
     visitado[u] = 1;
